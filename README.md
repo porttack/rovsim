@@ -1,4 +1,4 @@
-# ros2lab — ROS 2 Jazzy for the classroom and the ROV
+# rovsim — a classroom ROV simulator, and ROS 2 Jazzy for the classroom and the ROV
 
 **The website:** the browser simulator and its handouts are published at [rovsim.porttack.com](https://rovsim.porttack.com)
 (the landing page is `site/`, the simulator itself `nodes/rov_sim/web/`, published at `/app/` by

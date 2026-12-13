@@ -1,4 +1,4 @@
-# ros2lab (becoming rovsim): the ROV simulator and its ROS 2 setup
+# rovsim: the ROV simulator and its ROS 2 setup
 
 A browser ROV simulator (`nodes/rov_sim/web/`, about 11 MB of the repo) with a
 small ROS 2 side: Mac and Pi setup scripts, a serial bridge, Pico and micro:bit
@@ -13,14 +13,14 @@ map and how to run things; read them first.
 
 | Repo | Address | What it holds |
 |---|---|---|
-| `slvusd/ros2lab` (this, local folder `../macros2`) | rovsim.porttack.com | The simulator, its handouts and the ROS 2 setup |
+| `porttack/rovsim` (this, local folder `../macros2`; was `slvusd/ros2lab`) | rovsim.porttack.com | The simulator, its handouts and the ROS 2 setup |
 | `porttack/rov` (`../rov`) | rov.porttack.com | Common ROV lessons and links to the others |
 | `porttack/slvrov` (`../slvrov`) | slvrov.porttack.com | The SLV program: calendar, newsletter, year view |
 | `slvusd/slvrov` (`../slvrov-team`) | none | The students' GitHub project board and robot code |
 
-The repo is to be renamed `rovsim` on GitHub. Do the rename on GitHub, then set
-`git remote set-url origin` in every clone, and fix the two GitHub links in
-`site/index.html`.
+The repo moved from `slvusd/ros2lab` to `porttack/rovsim` on 2026-12-13 (the domain is verified on the author's
+personal account, and GitHub checks verification against the account that owns the repo). The old address redirects.
+Students who need to edit it must be added as collaborators; the school org's access no longer applies.
 
 ## How it is published
 
@@ -28,7 +28,7 @@ The repo is to be renamed `rovsim` on GitHub. Do the rename on GitHub, then set
   `.github/workflows/pages.yml` assembles both into one site (landing page at
   the root, simulator at `/app/`, `tests/` folders left out) and deploys it.
 - Settings, Pages, Source must be **GitHub Actions**, with the custom domain
-  `rovsim.porttack.com` set there. DNS: CNAME `rovsim` to `slvusd.github.io`
+  `rovsim.porttack.com` set there. DNS: CNAME `rovsim` to `porttack.github.io`
   (DNS only, not proxied, so GitHub can issue the certificate).
 - Everything the sim page loads is relative, so it works at `/app/` and from a
   folder on the author's own computer. Keep it that way: no absolute `/paths`.
