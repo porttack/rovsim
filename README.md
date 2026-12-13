@@ -1,5 +1,10 @@
 # ros2lab — ROS 2 Jazzy for the classroom and the ROV
 
+**The website:** the browser simulator and its handouts are published at [rovsim.porttack.com](https://rovsim.porttack.com)
+(the landing page is `site/`, the simulator itself `nodes/rov_sim/web/`, published at `/app/` by
+`.github/workflows/pages.yml` on every push to `main`). Most of this repo is that simulator; the ROS 2 setup below
+is for running the same pool from ROS 2 code.
+
 ROS 2 for students and the SLVROV vehicle, on two kinds of machine:
 a **Mac** (ground station / learning station) and a **Raspberry Pi 4** (on the ROV
 or a bench controller). The repo is meant to be cloned on both.
@@ -20,6 +25,7 @@ or a bench controller). The repo is meant to be cloned on both.
 | `docs/STEPS.md` | Plain-English log of exactly what each step changes on your Mac. |
 | `nodes/serial_bridge/`, `nodes/pico/`, `nodes/microbit/` | One generic USB-serial bridge, plus Pico 2 and micro:bit (radio) example programs. Protocol: `docs/PROTOCOL.md`. |
 | `nodes/rov_sim/` | Classroom ROV simulator: 3D pool in a browser tab (VS Code Simple Browser); students publish to `/sim/t1`.. thruster topics and read `/sim/imu`, `/sim/depth`, two on-screen joysticks. **Start with its README.** |
+| `site/` | The website's landing page (the simulator embedded, with a Full screen button) and its poster image. The workflow copies it to the site root and `nodes/rov_sim/web/` to `/app/`. |
 | `docs/NETWORKING.md` | Ports, VLAN/VPN options and SSH-tunnel notes (research, untested). |
 
 ## Quick start

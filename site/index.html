@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+DRAFT NOTES (delete before publishing)
+- Layout and wording written by Claude, 2026-12-13. The sentences about what the simulator does come from nodes/rov_sim/web/help.md (first paragraph) and the README; the author should rewrite anything that does not sound like them.
+- Poster image is a screenshot of this simulator (site/poster.jpg), made with headless Chrome.
+- Not checked: how the sim looks and plays inside the small frame (its panels may crowd a short window); the micro:bit and Pico buttons inside a frame; touch devices.
+- Links to GitHub assume the repo is still slvusd/ros2lab; change them when it is renamed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROV Pool: a classroom ROV simulator</title>
+<style>
+  :root { --ink: #12202b; --muted: #4a5a66; --line: #c9d6de; --accent: #176b9e; --accent-dark: #0f4f76; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", sans-serif; color: var(--ink); background: #f6f9fb; }
+  header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 22px; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; }
+  .lede { margin: 0 0 16px; color: var(--muted); max-width: 46em; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .btn { font: inherit; font-size: .95rem; color: #fff; background: var(--accent); border: 0; border-radius: 6px; padding: .5em 1em; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.plain { color: var(--accent-dark); background: #fff; border: 1px solid var(--line); }
+  .btn.plain:hover { background: #eaf2f7; }
+  #stage { position: relative; width: 100%; height: min(72vh, 640px); min-height: 420px; background: #bfe3f5; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #stage:fullscreen { height: 100%; border: 0; border-radius: 0; }
+  #poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #bfe3f5 url("poster.jpg") center / cover no-repeat; }
+  #poster span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1.15rem; color: #fff; background: rgba(8, 30, 50, .82); padding: .7em 1.3em; border-radius: 8px; }
+  #poster:hover span, #poster:focus-visible span { background: rgba(23, 107, 158, .95); }
+  .hint { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
+  h2 { margin: 32px 0 10px; font-size: 1.25rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 0; }
+  .cards a { display: block; height: 100%; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
+  .cards a:hover { border-color: var(--accent); }
+  .cards strong { display: block; color: var(--accent-dark); }
+  .cards span { font-size: .93rem; color: var(--muted); }
+  footer { padding-top: 28px; padding-bottom: 36px; font-size: .9rem; color: var(--muted); }
+  a { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ROV Pool</h1>
+  <p class="lede">A practice pool for a scout-style ROV. Drive it with the keyboard or the on-screen switch box, pick up rings with the nose or the claw, and say hello to the fish. It runs in your browser. You can also drive it from a micro:bit or a Raspberry Pi Pico plugged in with USB.</p>
+</header>
+<main>
+  <div class="bar">
+    <button class="btn" id="run" type="button">Run the simulator</button>
+    <button class="btn plain" id="full" type="button">Full screen</button>
+    <a class="btn plain" href="app/">Open full size</a>
+    <a class="btn plain" href="app/help.html">Help</a>
+  </div>
+  <div id="stage">
+    <button id="poster" type="button" aria-label="Run the simulator"><span>Run the simulator</span></button>
+  </div>
+  <p class="hint">Click the pool once so the keyboard works. Press Esc to leave full screen. The simulator does not load until you run it.</p>
+
+  <h2>More here</h2>
+  <ul class="cards">
+    <li><a href="app/help.html"><strong>Help</strong><span>Driving, the pool, micro:bit and Pico, page options.</span></a></li>
+    <li><a href="app/slides.html"><strong>Slides</strong><span>The controller serial protocol, for the final project.</span></a></li>
+    <li><a href="app/handout.html?doc=cheatsheet"><strong>Handout: micro:bit cheat sheet</strong><span>Controlling the ROV from a micro:bit over USB.</span></a></li>
+    <li><a href="app/handout.html?doc=radio"><strong>Handout: two micro:bits, one ROV</strong><span>The radio version.</span></a></li>
+    <li><a href="app/handout.html?doc=planner"><strong>Handout: final project planner</strong><span>A one-page planning organizer.</span></a></li>
+    <li><a href="https://github.com/slvusd/ros2lab"><strong>ROS 2 setup and code</strong><span>Run the same pool from ROS 2 on a Mac or a Raspberry Pi, and the nodes that drive it.</span></a></li>
+  </ul>
+</main>
+<footer>
+  <p>From the <a href="https://slvrov.porttack.com/">SLV ROV</a> program. More ROV material: <a href="https://rov.porttack.com/">rov.porttack.com</a>.</p>
+</footer>
+<script>
+(function () {
+  var stage = document.getElementById("stage"), poster = document.getElementById("poster");
+  var frame = null;
+  function run() {
+    if (frame) return frame;
+    frame = document.createElement("iframe");
+    frame.title = "ROV Pool simulator";
+    frame.setAttribute("allow", "fullscreen; gamepad; serial");
+    frame.src = "app/" + location.search;
+    frame.addEventListener("load", function () { try { frame.contentWindow.focus(); } catch (e) {} });
+    stage.appendChild(frame);
+    poster.remove();
+    return frame;
+  }
+  poster.addEventListener("click", run);
+  document.getElementById("run").addEventListener("click", function () { run(); });
+  document.getElementById("full").addEventListener("click", function () {
+    run();
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    (stage.requestFullscreen || stage.webkitRequestFullscreen || function () {}).call(stage);
+  });
+})();
+</script>
+</body>
+</html>
