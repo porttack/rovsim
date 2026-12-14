@@ -74,13 +74,14 @@ export const ITEMS = {
     const T = c.T, g = new T.Group(), brown = standard(T, 0x7a4a24);
     g.add(pipe(T, [-0.03, 0.011, 0], [0.03, 0.011, 0], PVC_R, brown)); g.add(pipe(T, [0, 0.011, 0], [0, 0.07, 0], PVC_R, brown));
     let h = 0; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
-    for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, lean = 0.1 + rnd() * 0.35, len = 0.14 + rnd() * 0.10; g.add(pipe(T, [0, 0.07, 0], [Math.sin(a) * Math.sin(lean) * len, 0.07 + Math.cos(lean) * len, Math.cos(a) * Math.sin(lean) * len], 0.004, standard(T, i % 2 ? 0x2f9e44 : 0x4fbf5a, 0.8), 5)); }
+    for (let i = 0; i < 3; i++) { const a = i * 2.1 + rnd() * 0.5, lean = 0.15 + rnd() * 0.30, len = 0.26 + rnd() * 0.04;   // three 30 cm pipe cleaners in holes in the tee, after MATE's 2026 coral recipe
+      g.add(pipe(T, [0, 0.07, 0], [Math.sin(a) * Math.sin(lean) * len, 0.07 + Math.cos(lean) * len, Math.cos(a) * Math.sin(lean) * len], 0.004, standard(T, i % 2 ? 0x2f9e44 : 0x4fbf5a, 0.8), 5)); }
     return g;
   },
   seedling(c) {
     const T = c.T, g = new T.Group(), green = standard(T, 0x2fa84a);
     g.add(pipe(T, [-0.03, 0.011, 0], [0.03, 0.011, 0], PVC_R, green)); g.add(pipe(T, [0, 0.011, 0], [0, 0.05, 0], PVC_R, green));
-    for (const a of [0, 1.6, 3.2, 4.8]) g.add(pipe(T, [0, 0.05, 0], [Math.sin(a) * 0.05, 0.14, Math.cos(a) * 0.05], 0.004, standard(T, 0x4fbf5a, 0.8), 5));
+    for (const a of [0, 2.1, 4.2]) g.add(pipe(T, [0, 0.05, 0], [Math.sin(a) * 0.05, 0.14, Math.cos(a) * 0.05], 0.004, standard(T, 0x4fbf5a, 0.8), 5));
     return g;
   },
   crab_trap(c) {
@@ -106,7 +107,8 @@ export const ITEMS = {
   pt_sensor(c) {
     const T = c.T, g = new T.Group(), w = c.white, s = SIZE.sensor, n = c.ranger ? 3 : 4;
     const body = tube(T, 0.0302, 0.12, w); body.position.y = 0.10; g.add(body);                                                                      // the 1" body
-    const cap = new T.Mesh(new T.SphereGeometry(0.032, 14, 8), standard(T, 0xdad8d0)); cap.position.y = 0.17; g.add(cap);
+    if (c.ranger) { const cap = new T.Mesh(new T.SphereGeometry(0.032, 14, 8), standard(T, 0xdad8d0)); cap.position.y = 0.17; g.add(cap); }
+    else for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const cap = tube(T, 0.011, 0.025, standard(T, 0xdad8d0)); cap.position.set(dx * 0.015, 0.172, dz * 0.015); g.add(cap); }     // SCOUT: four small 1/2" end caps on top, like MATE's 2026 eDNA sensor
     const legs = [];
     for (let i = 0; i < n; i++) {
       const a = Math.PI / 2 + i * 2 * Math.PI / n, x = Math.cos(a) * s.legR, z = -Math.sin(a) * s.legR;
@@ -147,6 +149,13 @@ export const ITEMS = {
   },
   payload(c) {
     const T = c.T, g = new T.Group(), s = SIZE.bucket;
+    if (!c.ranger) {                                                                                                                                 // SCOUT: a capped 3" pipe with a 1/2" stem and a rope (our guess)
+      g.add(pipe(T, [0, 0, 0], [0, 0.13, 0], PVC_R, c.white));
+      const body = tube(T, 0.0445, 0.25, c.white); body.position.y = 0.13 + 0.125; g.add(body);
+      for (const y of [0.13, 0.38]) { const cap = tube(T, 0.047, 0.012, standard(T, 0xe8e6dc)); cap.position.y = y; g.add(cap); }
+      g.add(ring(T, 0.05, 0xb8651b, [0, 0.42, 0]));
+      return g;
+    }
     const bucket = new T.Mesh(new T.CylinderGeometry(s.top, s.bottom, s.h, 24, 1, true), standard(T, 0xd8d8d0, 0.6)); bucket.position.y = s.h / 2 + 0.03; g.add(bucket);   // a 5-gallon bucket
     const rim = new T.Mesh(new T.TorusGeometry(s.top, 0.006, 6, 24), standard(T, 0xc8c8c0)); rim.rotation.x = Math.PI / 2; rim.position.y = s.h + 0.03; g.add(rim);
     for (const sz of [-1, 1]) { const fin = plate(T, 0.30, 0.20, 0.006, corrugated(T)); fin.position.set(0, 0.22, sz * (s.top + 0.003)); g.add(fin); }                   // corrugated plastic fins (they can hide the view)
@@ -156,11 +165,11 @@ export const ITEMS = {
     return g;
   },
   sgant(c) {
-    const T = c.T, g = new T.Group(), w = c.white;
+    const T = c.T, g = new T.Group(), w = c.white, R = c.ranger ? 0.15 : 0.12;      // a 5-gallon (RANGER) or 2-gallon (SCOUT) bucket lid
     g.add(pipe(T, [-0.05, 0.011, 0], [0.05, 0.011, 0], PVC_R, w)); g.add(pipe(T, [0, 0.011, -0.05], [0, 0.011, 0.05], PVC_R, w));                    // the base: 1/2" PVC (two sections go through the slot)
     g.add(pipe(T, [0, 0.011, 0], [0, 0.22, 0], PVC_R, w));
-    const lid = new T.Mesh(new T.CylinderGeometry(0.15, 0.15, 0.018, 28, 1, true), standard(T, 0xd8d8d0, 0.5)); lid.position.set(0, 0.25, 0); lid.rotation.z = 0.5; g.add(lid);   // the bucket lid dish
-    const dish = new T.Mesh(new T.CircleGeometry(0.15, 28).rotateX(-Math.PI / 2), standard(T, 0xe8e8e0, 0.5)); dish.position.copy(lid.position); dish.rotation.z = 0.5; g.add(dish);
+    const lid = new T.Mesh(new T.CylinderGeometry(R, R, 0.018, 28, 1, true), standard(T, 0xd8d8d0, 0.5)); lid.position.set(0, 0.25, 0); lid.rotation.z = 0.5; g.add(lid);   // the bucket lid dish
+    const dish = new T.Mesh(new T.CircleGeometry(R, 28).rotateX(-Math.PI / 2), standard(T, 0xe8e8e0, 0.5)); dish.position.copy(lid.position); dish.rotation.z = 0.5; g.add(dish);
     g.add(ring(T, 0.05, COLORS.yellow, [0, 0.30, 0]));
     return g;
   },
@@ -169,8 +178,9 @@ export const ITEMS = {
   plug(c) { const T = c.T, g = new T.Group(); const t = tube(T, 0.0302, 0.14, c.white); t.position.y = 0.07; g.add(t); g.add(pipe(T, [0, 0.14, 0], [0, 0.2, 0], PVC_R, standard(T, COLORS.red))); g.add(pipe(T, [-0.04, 0.2, 0], [0.04, 0.2, 0], PVC_R, standard(T, COLORS.red))); return g; },
   tool(c) {
     const T = c.T, g = new T.Group();
-    g.add(pipe(T, [-0.14, 0.012, 0], [0.12, 0.012, 0], PVC_R, c.white));                                                                             // a 1/2" PVC handle with a corrugated blade
-    const blade = plate(T, 0.10, 0.004, 0.08, corrugated(T)); blade.position.set(0.12, 0.014, 0); g.add(blade);
+    const fx = 0.085, fz = 0.06;                                                                                                                    // a 1/2" PVC frame holding a corrugated sheet (it sinks)
+    for (const [a, b] of [[[-fx, -fz], [fx, -fz]], [[fx, -fz], [fx, fz]], [[fx, fz], [-fx, fz]], [[-fx, fz], [-fx, -fz]]]) g.add(pipe(T, [a[0], 0.012, a[1]], [b[0], 0.012, b[1]], PVC_R, c.white));
+    const blade = plate(T, 2 * fx - 0.01, 0.004, 2 * fz - 0.01, corrugated(T)); blade.position.set(0, 0.014, 0); g.add(blade);
     g.add(ring(T, 0.06, 0xff3030, [-0.05, 0.12, 0]));
     return g;
   },
@@ -218,6 +228,12 @@ export const FIXTURES = {
 // ---------- the ports the props go into. p: { kind, height }
 export const PORTS = {
   dock(c, p) {                                                                                                                                       // 4" pipe on a 1/2" PVC base, a camera looking up inside
+    if (!c.ranger) {                                                                                                                                 // SCOUT: a 2" pipe with a 3" to 2" reducer collar on top (our guess), no camera
+      const T = c.T, g = new T.Group(), t = tube(T, 0.0302, p.height, standard(T, 0xe8e6dc, 0.6), true); t.position.y = p.height / 2 + 0.02; g.add(t);
+      const collar = new T.Mesh(new T.CylinderGeometry(0.0445, 0.0302, 0.03, 18, 1, true), standard(T, 0xdcdad0, 0.6)); collar.position.y = p.height + 0.02; g.add(collar);
+      g.add(frame(T, 0.12, 0.12, 0.011, 0.011, c.white));
+      return g;
+    }
     const T = c.T, g = new T.Group(), t = tube(T, 0.0508, p.height, standard(T, 0x1a1a1a, 0.7), true); t.position.y = p.height / 2 + 0.02; g.add(t);
     g.add(frame(T, 0.15, 0.15, 0.011, 0.011, c.white));
     const lens = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 0.02, 10), standard(T, 0x111111)); lens.position.y = 0.05; g.add(lens);
