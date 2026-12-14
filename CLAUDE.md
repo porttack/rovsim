@@ -40,6 +40,15 @@ Students who need to edit it must be added as collaborators; the school org's ac
   `?` options and `#`. Do not break options such as `?mission=`, `?code=on`,
   `?controls=`, `?camera=`: handouts and slides link to them.
 
+## Privacy
+
+`site/privacy/index.html` (`/privacy/`, linked from the landing page) says what the site loads and stores: settings, the music
+setting and the Python text from the Code window in localStorage (`rovWaterFx`, `rovHOnly`, `rovQuality`,
+`rovMissionFolded`, `rovsim.music`, `rovCode`), React and Babel from unpkg.com on the slides page, no cookies, forms or
+analytics. **Change that page first** when a new localStorage key, outside host, form or hosted server is added. The
+unpkg.com load contradicts the no-outside-code rule below; vendoring React and Babel would remove it and the sentence
+about it. The FERPA and children's wording is a legal claim copied from learn, and the author owns it.
+
 ## Rules
 
 - **No network use, no outside code.** The page must not load scripts, fonts or
