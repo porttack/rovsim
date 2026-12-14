@@ -1,0 +1,52 @@
+This repository has three kinds of content, licensed differently.
+
+## Code
+
+MIT License
+
+Copyright (c) 2026 Eric Brown
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This covers the simulator (nodes/rov_sim/), the ROS 2 setup scripts, nodes and
+launch files, the Pico and micro:bit examples, and the website's scripts.
+
+## Original written content
+
+Copyright (c) 2026 Eric Brown
+
+The help page, handouts, slides, mission descriptions and the landing page are
+licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0):
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## Third-party files (each keeps its own licence)
+
+- three.js r160 and its OrbitControls, in nodes/rov_sim/web/vendor/: MIT licence,
+  https://threejs.org
+- Brython 3.13.0 and its standard library files, in nodes/rov_sim/web/vendor/:
+  BSD-3-Clause licence, https://brython.info
+- "WHEN THE SKY TURNS BLUE" by BOCrew (2011), nodes/rov_sim/web/music/background.mp3:
+  Creative Commons Attribution 3.0 (CC BY 3.0), https://ccmixter.org/files/BOCrew/31685.
+  The file is unchanged. Keep the credit with it.
+
+See nodes/rov_sim/web/vendor/README.txt and nodes/rov_sim/web/music/README.md.
+These files are not covered by the licences above. The MATE competition manuals
+(CC BY-NC-ND) are never part of this repository.

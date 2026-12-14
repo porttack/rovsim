@@ -59,6 +59,7 @@ Students who need to edit it must be added as collaborators; the school org's ac
   `python3 nodes/rov_sim/test_physics.py` (about 20 seconds; no ROS or browser
   needed). The browser's own tests are in the `tests/` folders under `web/`
   and are left out of the published site.
-- **No LICENSE file yet.** Add one (the other sites use MIT for code and
-  CC BY-NC-SA 4.0 for original content) only when the author chooses.
+- **Licence (`LICENSE`):** MIT for code, CC BY-NC-SA 4.0 for the written content, and the vendored libraries
+  and the music keep their own licences. The author chose to follow the other sites; the third-party list there
+  must be updated when a library or media file is added or replaced. The music's CC BY 3.0 credit must stay with it.
 - Commit only the files for the task. Never push; the author pushes.
