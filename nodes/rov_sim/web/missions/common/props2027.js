@@ -74,14 +74,14 @@ export const ITEMS = {
     const T = c.T, g = new T.Group(), brown = standard(T, 0x7a4a24);
     g.add(pipe(T, [-0.03, 0.011, 0], [0.03, 0.011, 0], PVC_R, brown)); g.add(pipe(T, [0, 0.011, 0], [0, 0.07, 0], PVC_R, brown));
     let h = 0; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
-    for (let i = 0; i < 3; i++) { const a = i * 2.1 + rnd() * 0.5, lean = 0.15 + rnd() * 0.30, len = 0.26 + rnd() * 0.04;   // three 30 cm pipe cleaners in holes in the tee, after MATE's 2026 coral recipe
+    for (let i = 0; i < 2; i++) { const a = i * 3.1 + rnd() * 0.5, lean = 0.15 + rnd() * 0.30, len = 0.26 + rnd() * 0.04;   // one 30 cm pipe cleaner through two holes in the tee, both ends standing up, after MATE's 2026 coral prop
       g.add(pipe(T, [0, 0.07, 0], [Math.sin(a) * Math.sin(lean) * len, 0.07 + Math.cos(lean) * len, Math.cos(a) * Math.sin(lean) * len], 0.004, standard(T, i % 2 ? 0x2f9e44 : 0x4fbf5a, 0.8), 5)); }
     return g;
   },
   seedling(c) {
     const T = c.T, g = new T.Group(), green = standard(T, 0x2fa84a);
     g.add(pipe(T, [-0.03, 0.011, 0], [0.03, 0.011, 0], PVC_R, green)); g.add(pipe(T, [0, 0.011, 0], [0, 0.05, 0], PVC_R, green));
-    for (const a of [0, 2.1, 4.2]) g.add(pipe(T, [0, 0.05, 0], [Math.sin(a) * 0.05, 0.14, Math.cos(a) * 0.05], 0.004, standard(T, 0x4fbf5a, 0.8), 5));
+    for (const a of [0, 3.1]) g.add(pipe(T, [0, 0.05, 0], [Math.sin(a) * 0.05, 0.14, Math.cos(a) * 0.05], 0.004, standard(T, 0x4fbf5a, 0.8), 5));
     return g;
   },
   crab_trap(c) {
